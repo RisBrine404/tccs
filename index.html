@@ -1,0 +1,787 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<title>Triple Cyclic Character Shift (TCCS) V1.0</title>
+
+<style>
+:root {
+  --bg: #0b1020;
+  --panel: #121a2d;
+  --panel2: #0d1527;
+  --line: #26334d;
+  --text: #e8eefb;
+  --muted: #93a4c2;
+  --accent: #72e0c0;
+  --accent2: #8ba7ff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 50% -20%, #1d3150, var(--bg) 55%);
+  color: var(--text);
+  font: 15px/1.55 Inter, system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.wrap {
+  width: min(1050px, calc(100% - 32px));
+  margin: auto;
+  padding: 42px 0 60px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(25px, 5vw, 40px);
+  line-height: 1.15;
+  margin: 10px 0 8px;
+  letter-spacing: -.035em;
+}
+
+.subtitle { color: var(--muted); }
+
+.version {
+  display: inline-block;
+  border: 1px solid #3a536e;
+  border-radius: 99px;
+  padding: 3px 10px;
+  color: #b8c9e8;
+  font-size: 12px;
+}
+
+.panel {
+  background: linear-gradient(160deg, #151f34, #0f1728);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+  margin: 18px 0;
+  box-shadow: 0 14px 45px #0002;
+}
+
+.panel-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.number {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: #1e3450;
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+
+h2 { font-size: 19px; margin: 0; }
+
+.desc {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 3px 0 0;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+label {
+  display: block;
+  color: #b9c7de;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+input, textarea {
+  width: 100%;
+  border: 1px solid #34435f;
+  background: var(--panel2);
+  color: var(--text);
+  border-radius: 11px;
+  padding: 13px 14px;
+  font: inherit;
+  outline: none;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--accent2);
+  box-shadow: 0 0 0 3px #8ba7ff20;
+}
+
+.key {
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: .18em;
+  text-align: center;
+}
+
+.field { margin-top: 17px; }
+
+textarea {
+  resize: vertical;
+  min-height: 160px;
+  line-height: 1.65;
+  font-family: monospace;
+  font-size: 14px;
+}
+
+.output {
+  background: #0a1221;
+  border-color: #29445a;
+  color: #b8f5df;
+}
+
+.cipher-display {
+  margin: 0;
+  min-height: 115px;
+  max-height: 300px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: 1px solid #34435f;
+  background: #0d1527;
+  color: #c5d2e8;
+  border-radius: 11px;
+  padding: 13px 14px;
+  font: 14px/1.65 monospace;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 13px;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 16px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: .15s;
+}
+
+button:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.primary {
+  background: var(--accent);
+  color: #092019;
+}
+
+.secondary {
+  background: #263650;
+  color: #e4edff;
+  border: 1px solid #3b4d6b;
+}
+
+.status {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 10px;
+  min-height: 18px;
+}
+
+.error { color: #ff9c9c; }
+.good { color: var(--accent); }
+
+.grid-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.hint {
+  border: 1px solid #33445e;
+  background: #101b30;
+  border-radius: 12px;
+  padding: 13px 15px;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 16px;
+}
+
+.hint strong { color: #dce8ff; }
+
+footer {
+  text-align: center;
+  color: #72829f;
+  font-size: 12px;
+  margin-top: 28px;
+}
+
+@media(max-width:650px) {
+  .wrap { padding-top: 28px; }
+  .panel { padding: 17px; }
+  .keys, .grid-two { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Personal Cipher Workspace</div>
+  <h1>Triple Cyclic Character Shift</h1>
+  <p class="subtitle">
+    Sistem enkripsi dan dekripsi tiga lapis berbasis pergeseran siklik.
+  </p>
+  <span class="version">TCCS V1.0</span>
+</header>
+
+<!-- ==========================
+     01. DECRYPT MODE
+=========================== -->
+
+<section class="panel">
+
+  <div class="panel-head">
+    <div class="number">01</div>
+    <div>
+      <h2>Decrypt Mode</h2>
+      <p class="desc">
+        Masukkan tiga kunci untuk membaca pesan rahasia.
+      </p>
+    </div>
+  </div>
+
+  <div class="keys">
+
+    <div>
+      <label>KUNCI 1 · 8 DIGIT</label>
+      <input class="key" id="dkey1"
+        inputmode="numeric" maxlength="8">
+    </div>
+
+    <div>
+      <label>KUNCI 2 · 8 DIGIT</label>
+      <input class="key" id="dkey2"
+        inputmode="numeric" maxlength="8">
+    </div>
+
+    <div>
+      <label>KUNCI 3 · 8 DIGIT</label>
+      <input class="key" id="dkey3"
+        inputmode="numeric" maxlength="8">
+    </div>
+
+  </div>
+
+  <div class="field">
+    <label>PESAN TERENKRIPSI</label>
+    <pre id="cipherDisplay" class="cipher-display"></pre>
+  </div>
+
+  <div class="field">
+    <label>HASIL DEKRIPSI</label>
+    <textarea id="plainOutput"
+      class="output"
+      readonly
+      placeholder="Masukkan ketiga kunci untuk membaca pesan..."></textarea>
+  </div>
+
+  <div class="actions">
+    <button class="secondary" id="copyPlain">
+      Salin Hasil Dekripsi
+    </button>
+  </div>
+
+  <div class="status" id="decryptStatus"></div>
+
+</section>
+
+
+<!-- ==========================
+     02. ENCRYPT MODE
+=========================== -->
+
+<section class="panel">
+
+  <div class="panel-head">
+    <div class="number">02</div>
+    <div>
+      <h2>Encrypt Mode</h2>
+      <p class="desc">
+        Buat pesan rahasia menggunakan tiga kunci.
+      </p>
+    </div>
+  </div>
+
+  <div class="keys">
+
+    <div>
+      <label>KUNCI 1 · 8 DIGIT</label>
+      <input class="key" id="ekey1"
+        inputmode="numeric" maxlength="8">
+    </div>
+
+    <div>
+      <label>KUNCI 2 · 8 DIGIT</label>
+      <input class="key" id="ekey2"
+        inputmode="numeric" maxlength="8">
+    </div>
+
+    <div>
+      <label>KUNCI 3 · 8 DIGIT</label>
+      <input class="key" id="ekey3"
+        inputmode="numeric" maxlength="8">
+    </div>
+
+  </div>
+
+  <div class="field grid-two">
+
+    <div>
+      <label>PESAN ASLI</label>
+      <textarea id="messageInput"
+        placeholder="Tulis pesan rahasia di sini..."></textarea>
+    </div>
+
+    <div>
+      <label>HASIL ENKRIPSI</label>
+      <textarea id="cipherOutput"
+        class="output"
+        readonly
+        placeholder="Hasil enkripsi akan muncul di sini..."></textarea>
+    </div>
+
+  </div>
+
+  <div class="actions">
+
+    <button class="primary" id="encryptBtn">
+      Enkripsi Pesan
+    </button>
+
+    <button class="secondary" id="clearEncrypt">
+      Bersihkan
+    </button>
+
+    <button class="secondary" id="copyCipher">
+      Salin Ciphertext
+    </button>
+
+  </div>
+
+  <div class="status" id="encryptStatus"></div>
+
+</section>
+
+
+<div class="hint">
+  <strong>Aturan TCCS V1.0:</strong><br><br>
+
+  • Huruf A–Z bergeser dalam putaran 26 huruf.<br>
+  • Huruf a–z bergeser dalam putaran 26 huruf.<br>
+  • Angka 0–9 bergeser dalam putaran 10 angka.<br>
+  • Huruf kapital dan kecil tetap dipertahankan.<br>
+  • Spasi dan simbol tidak berubah serta tidak mengonsumsi posisi kunci.<br>
+  • Setiap baris baru memulai kembali kunci dari digit pertama.<br>
+  • Kunci digunakan secara berurutan: 1, 2, lalu 3.
+</div>
+
+<footer>
+  TCCS V1.0 · Local Browser Encryption
+</footer>
+
+</div>
+
+
+<script>
+
+// ==========================================
+// 1. CIPHERTEXT RAHASIA
+// EDIT BAGIAN INI MELALUI VISUAL STUDIO CODE
+// ==========================================
+
+const ENCRYPTED_MESSAGE = `GANTI DENGAN PESAN TERENKRIPSI
+BARIS KEDUA BISA DITULIS DI SINI
+BARIS KETIGA BISA DITULIS DI SINI`;
+
+// Pesan di atas akan muncul otomatis di Decrypt Mode.
+document.getElementById("cipherDisplay").textContent =
+  ENCRYPTED_MESSAGE;
+
+
+// ==========================================
+// 2. IDENTITAS KOLOM KUNCI
+// ==========================================
+
+const decryptKeyIds = [
+  "dkey1",
+  "dkey2",
+  "dkey3"
+];
+
+const encryptKeyIds = [
+  "ekey1",
+  "ekey2",
+  "ekey3"
+];
+
+
+// ==========================================
+// 3. VALIDASI INPUT KUNCI
+// ==========================================
+
+[...decryptKeyIds, ...encryptKeyIds].forEach(id => {
+
+  const input = document.getElementById(id);
+
+  input.addEventListener("input", () => {
+
+    input.value = input.value
+      .replace(/\D/g, "")
+      .slice(0, 8);
+
+  });
+
+});
+
+function getKeys(ids) {
+
+  const values = ids.map(id =>
+    document.getElementById(id).value
+  );
+
+  if (values.some(k => !/^\d{8}$/.test(k))) {
+    throw new Error(
+      "Ketiga kunci wajib diisi tepat 8 digit angka."
+    );
+  }
+
+  return values.map(k =>
+    [...k].map(Number)
+  );
+
+}
+
+
+// ==========================================
+// 4. SISTEM PERGESERAN KARAKTER
+// ==========================================
+
+function shiftChar(char, amount) {
+
+  const code = char.charCodeAt(0);
+
+  // Huruf kapital A-Z
+  if (code >= 65 && code <= 90) {
+
+    return String.fromCharCode(
+      65 + ((code - 65 + amount) % 26 + 26) % 26
+    );
+
+  }
+
+  // Huruf kecil a-z
+  if (code >= 97 && code <= 122) {
+
+    return String.fromCharCode(
+      97 + ((code - 97 + amount) % 26 + 26) % 26
+    );
+
+  }
+
+  // Angka 0-9
+  if (code >= 48 && code <= 57) {
+
+    return String.fromCharCode(
+      48 + ((code - 48 + amount) % 10 + 10) % 10
+    );
+
+  }
+
+  // Simbol dan karakter lainnya tetap.
+  return char;
+
+}
+
+
+// ==========================================
+// 5. MESIN ENKRIPSI DAN DEKRIPSI
+// ==========================================
+
+function transform(text, keys, direction) {
+
+  return text.split("\n").map(line => {
+
+    let keyIndex = 0;
+
+    return [...line].map(char => {
+
+      const isLetter =
+        /^[A-Za-z]$/.test(char);
+
+      const isDigit =
+        /^[0-9]$/.test(char);
+
+      // Simbol, spasi, tanda baca tidak berubah.
+      // Tidak mengonsumsi posisi kunci.
+      if (!isLetter && !isDigit) {
+        return char;
+      }
+
+      // Jumlah pergeseran dari ketiga kunci.
+      const amount = keys.reduce(
+        (sum, key) =>
+          sum + key[keyIndex % 8],
+        0
+      );
+
+      keyIndex++;
+
+      return shiftChar(
+        char,
+        direction * amount
+      );
+
+    }).join("");
+
+  }).join("\n");
+
+}
+
+
+// ==========================================
+// 6. DECRYPT MODE OTOMATIS
+// ==========================================
+
+function updateDecryption() {
+
+  const entered = decryptKeyIds.map(id =>
+    document.getElementById(id).value
+  );
+
+  const output =
+    document.getElementById("plainOutput");
+
+  const status =
+    document.getElementById("decryptStatus");
+
+  if (entered.every(k => k === "")) {
+
+    output.value = "";
+
+    status.textContent =
+      "Masukkan ketiga kunci untuk membaca pesan.";
+
+    return;
+  }
+
+  try {
+
+    const keys = getKeys(decryptKeyIds);
+
+    output.value = transform(
+      ENCRYPTED_MESSAGE,
+      keys,
+      -1
+    );
+
+    status.textContent =
+      "Dekripsi diperbarui otomatis.";
+
+    status.className = "status good";
+
+  } catch (error) {
+
+    output.value = "";
+
+    status.textContent = error.message;
+    status.className = "status error";
+
+  }
+
+}
+
+
+// Setiap kali kunci berubah, hasil langsung diperbarui.
+decryptKeyIds.forEach(id => {
+
+  document.getElementById(id)
+    .addEventListener("input", updateDecryption);
+
+});
+
+
+// ==========================================
+// 7. ENCRYPT MODE
+// ==========================================
+
+function encryptMessage() {
+
+  try {
+
+    const keys = getKeys(encryptKeyIds);
+
+    const message =
+      document.getElementById("messageInput").value;
+
+    const result = transform(
+      message,
+      keys,
+      1
+    );
+
+    document.getElementById("cipherOutput").value =
+      result;
+
+    setStatus(
+      "encryptStatus",
+      "Enkripsi berhasil.",
+      "good"
+    );
+
+  } catch (error) {
+
+    setStatus(
+      "encryptStatus",
+      error.message,
+      "error"
+    );
+
+  }
+
+}
+
+document.getElementById("encryptBtn")
+  .addEventListener("click", encryptMessage);
+
+
+// ==========================================
+// 8. STATUS
+// ==========================================
+
+function setStatus(id, message, type = "") {
+
+  const el = document.getElementById(id);
+
+  el.textContent = message;
+  el.className = "status " + type;
+
+}
+
+
+// ==========================================
+// 9. SALIN HASIL
+// ==========================================
+
+async function copyText(fieldId, statusId) {
+
+  const field =
+    document.getElementById(fieldId);
+
+  if (!field.value) {
+
+    setStatus(
+      statusId,
+      "Belum ada hasil untuk disalin.",
+      "error"
+    );
+
+    return;
+
+  }
+
+  try {
+
+    await navigator.clipboard.writeText(
+      field.value
+    );
+
+    setStatus(
+      statusId,
+      "Berhasil disalin ke clipboard.",
+      "good"
+    );
+
+  } catch {
+
+    field.select();
+
+    setStatus(
+      statusId,
+      "Silakan salin teks yang sudah dipilih.",
+      ""
+    );
+
+  }
+
+}
+
+document.getElementById("copyPlain")
+  .addEventListener("click", () => {
+
+    copyText(
+      "plainOutput",
+      "decryptStatus"
+    );
+
+  });
+
+document.getElementById("copyCipher")
+  .addEventListener("click", () => {
+
+    copyText(
+      "cipherOutput",
+      "encryptStatus"
+    );
+
+  });
+
+
+// ==========================================
+// 10. BERSIHKAN INPUT ENKRIPSI
+// ==========================================
+
+document.getElementById("clearEncrypt")
+  .addEventListener("click", () => {
+
+    document.getElementById("messageInput").value = "";
+    document.getElementById("cipherOutput").value = "";
+
+    setStatus("encryptStatus", "");
+
+  });
+
+
+// ==========================================
+// 11. INISIALISASI
+// ==========================================
+
+// Tidak ada kunci contoh yang diisikan.
+// Semua kolom kunci dimulai dalam keadaan kosong.
+
+updateDecryption();
+
+</script>
+</body>
+</html>
