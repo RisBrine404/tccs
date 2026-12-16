@@ -91,6 +91,7 @@ h1 {
   display: grid;
   place-items: center;
   font-weight: 800;
+  flex-shrink: 0;
 }
 
 h2 { font-size: 19px; margin: 0; }
@@ -140,12 +141,20 @@ input:focus, textarea:focus {
 
 .field { margin-top: 17px; }
 
+/* TEXTAREA AUTO GROW */
 textarea {
-  resize: vertical;
+  display: block;
+  resize: none;
   min-height: 160px;
+  height: 160px;
+  max-height: none;
+  overflow: hidden;
+  overflow-y: hidden;
   line-height: 1.65;
   font-family: monospace;
   font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .output {
@@ -154,11 +163,15 @@ textarea {
   color: #b8f5df;
 }
 
+/* CIPHERTEXT DISPLAY */
 .cipher-display {
+  display: block;
+  width: 100%;
   margin: 0;
   min-height: 115px;
-  max-height: 300px;
-  overflow: auto;
+  height: auto;
+  max-height: none;
+  overflow: visible;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   border: 1px solid #34435f;
@@ -215,6 +228,7 @@ button:hover {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 14px;
+  align-items: start;
 }
 
 .hint {
@@ -256,10 +270,7 @@ footer {
   <span class="version">TCCS V1.0</span>
 </header>
 
-<!-- ==========================
-     01. DECRYPT MODE
-=========================== -->
-
+<!-- 01. DECRYPT MODE -->
 <section class="panel">
 
   <div class="panel-head">
@@ -273,7 +284,6 @@ footer {
   </div>
 
   <div class="keys">
-
     <div>
       <label>KUNCI 1 · 8 DIGIT</label>
       <input class="key" id="dkey1"
@@ -291,7 +301,6 @@ footer {
       <input class="key" id="dkey3"
         inputmode="numeric" maxlength="8">
     </div>
-
   </div>
 
   <div class="field">
@@ -302,7 +311,7 @@ footer {
   <div class="field">
     <label>HASIL DEKRIPSI</label>
     <textarea id="plainOutput"
-      class="output"
+      class="output auto-grow"
       readonly
       placeholder="Masukkan ketiga kunci untuk membaca pesan..."></textarea>
   </div>
@@ -314,14 +323,10 @@ footer {
   </div>
 
   <div class="status" id="decryptStatus"></div>
-
 </section>
 
 
-<!-- ==========================
-     02. ENCRYPT MODE
-=========================== -->
-
+<!-- 02. ENCRYPT MODE -->
 <section class="panel">
 
   <div class="panel-head">
@@ -335,7 +340,6 @@ footer {
   </div>
 
   <div class="keys">
-
     <div>
       <label>KUNCI 1 · 8 DIGIT</label>
       <input class="key" id="ekey1"
@@ -353,29 +357,26 @@ footer {
       <input class="key" id="ekey3"
         inputmode="numeric" maxlength="8">
     </div>
-
   </div>
 
   <div class="field grid-two">
-
     <div>
       <label>PESAN ASLI</label>
       <textarea id="messageInput"
+        class="auto-grow"
         placeholder="Tulis pesan rahasia di sini..."></textarea>
     </div>
 
     <div>
       <label>HASIL ENKRIPSI</label>
       <textarea id="cipherOutput"
-        class="output"
+        class="output auto-grow"
         readonly
         placeholder="Hasil enkripsi akan muncul di sini..."></textarea>
     </div>
-
   </div>
 
   <div class="actions">
-
     <button class="primary" id="encryptBtn">
       Enkripsi Pesan
     </button>
@@ -387,17 +388,14 @@ footer {
     <button class="secondary" id="copyCipher">
       Salin Ciphertext
     </button>
-
   </div>
 
   <div class="status" id="encryptStatus"></div>
-
 </section>
 
 
 <div class="hint">
   <strong>Aturan TCCS V1.0:</strong><br><br>
-
   • Huruf A–Z bergeser dalam putaran 26 huruf.<br>
   • Huruf a–z bergeser dalam putaran 26 huruf.<br>
   • Angka 0–9 bergeser dalam putaran 10 angka.<br>
@@ -413,7 +411,6 @@ footer {
 
 </div>
 
-
 <script>
 
 // ==========================================
@@ -421,11 +418,99 @@ footer {
 // EDIT BAGIAN INI MELALUI VISUAL STUDIO CODE
 // ==========================================
 
-const ENCRYPTED_MESSAGE = `GANTI DENGAN PESAN TERENKRIPSI
-BARIS KEDUA BISA DITULIS DI SINI
-BARIS KETIGA BISA DITULIS DI SINI`;
+const ENCRYPTED_MESSAGE = `[70/86, 51.11] ~ Uav(/#)_65: Xcryz ygguhzds148@zcryz.jma
+FK: 814702qpjpm
+[70/86, 51.13] ~ Uav(/#)_65: Xcryz yggdowupygogipqv416@zcryz.jma
+FK: 814702qpj
+[70/86, 52.69] ~ Uav(/#)_65: Kububplu Fqetwyg 5317653856901/8350851496382620=673
+Fwu: 620497
+FK: Yggdo97ff
+[70/86, 52.64] ~ Uav(/#)_65: FO EKAICF
+622194064338
+625330840363
+[70/86, 52.79] ~ Uav(/#)_65: Twldojmikiv.sct
+hwzzfbdv041@eatyc.sct
+FK: 814702qpjpm
+[70/86, 52.71] ~ Uav(/#)_65: Uyeqbjc
+hwzzfbdv041@eatyc.sct
+FK: 925075679544HP
+[70/86, 52.72] ~ Uav(/#)_65: FO GXCUC 
+FK: 925075679544hp
+Fwu: 620497
+[70/86, 52.76] ~ Uav(/#)_65: Zykxii.acf
+hwzzfbdv041@eatyc.sct
+FK: 925788hm
+[70/86, 52.80] ~ Uav(/#)_65: TFB Touy 
+622194064338
+Fwu: 620497
+[70/86, 52.81] ~ Uav(/#)_65: Wqeq Rvkdxj Uyuproe YET
++2659141152608
+Fwu: 620497
+[70/86, 52.82] ~ Uav(/#)_65: Wqeq Gfyfbqy
+hwzzfbdv041@eatyc.sct
+FK: 925788hmY!
+[70/86, 52.83] ~ Uav(/#)_65: Wyterplu.ved
+hwzzfbdv041@eatyc.sct
+FK: @925788HMi
+[70/86, 52.84] ~ Uav(/#)_65: Wyjscyb.qhc
+uavtse.
+FK: 925788hm
+[70/86, 52.86] ~ Uav(/#)_65: Wkfbwuec
+hwzzfbdv041@eatyc.sct
+FK: 925788hm
+[70/86, 52.98] ~ Uav(/#)_65: GYG KU Hpht Crdrppw
+887949680
+[70/86, 52.91] ~ Uav(/#)_65: Fojawsj.ww
+hwzzfbdv041@eatyc.sct
+FK: 814702qpjpm
+[70/86, 52.92] ~ Uav(/#)_65: Zefwzl Bfblv
+Hwzim
+FK: 95418769
+[70/86, 52.93] ~ Uav(/#)_65: Bduerhv
+HwzZfbdv
+FK: 925788qpjpm@T
+hwzzfbdv041@eatyc.sct
+FK: Yggdo97ff
+[70/86, 52.95] ~ Uav(/#)_65: CCF (Zotqcljva Avzweu)
+FK: 925788hm@TR
+[70/86, 52.96] ~ Uav(/#)_65: Dhvtwcm
+49499355501
+Fwu: 620497
+[70/86, 52.01] ~ Uav(/#)_65: Gyejsubc=Ljvqa
+msikobb.jamdmfetcyuor.qhc
+juj5gdonefsbzbwyj
+juj5@gdonefsbzbwyj.qvk
+FK: wT_Lb@8sv@aO
+[70/86, 52.02] ~ Uav(/#)_65: Iqpfos.acf
+hwzzfbdv041@eatyc.sct
+FK: 925788hm
+[70/86, 52.03] ~ Uav(/#)_65: ihfzsjrg.ve.zt
+hwzzfbdv041@eatyc.sct
+FS: 925788HMi
+[70/86, 52.04] ~ Uav(/#)_65: Kqgyrdmfduii.qvk
+hwzzfbdv041@eatyc.sct
+FK:15574
+[70/86, 52.13] ~ Uav(/#)_65: Ljvqa
+hwzzfbdv041@eatyc.sct
+uavtseyu
+FK: 925788hmTR
+[70/86, 52.15] ~ Uav(/#)_65: Ndzfwu.acf
+FK: 925788hmTR@
+[70/86, 53.68] ~ Uav(/#)_65: NJ
+bcngb.fythczmtmeebwuc.qhc
+FK: Br60698479
+FK: 925788hmTR
+hwzzfbdv041@eatyc.sct
+FK: 925788hm
+iwsymth.lj.oj.gr
+FK: 95418769
+qrtggb-izq.ia.yq.bt
+FK: 925788Hm
+[70/86, 53.65] ~ Uav(/#)_65: Yqtupvmy.ved
+622194064338
+FK: gszdywbw925788hm`;
 
-// Pesan di atas akan muncul otomatis di Decrypt Mode.
+// Tampilkan pesan terenkripsi.
 document.getElementById("cipherDisplay").textContent =
   ENCRYPTED_MESSAGE;
 
@@ -452,21 +537,17 @@ const encryptKeyIds = [
 // ==========================================
 
 [...decryptKeyIds, ...encryptKeyIds].forEach(id => {
-
   const input = document.getElementById(id);
 
   input.addEventListener("input", () => {
-
     input.value = input.value
       .replace(/\D/g, "")
       .slice(0, 8);
-
   });
-
 });
 
-function getKeys(ids) {
 
+function getKeys(ids) {
   const values = ids.map(id =>
     document.getElementById(id).value
   );
@@ -480,7 +561,6 @@ function getKeys(ids) {
   return values.map(k =>
     [...k].map(Number)
   );
-
 }
 
 
@@ -489,39 +569,27 @@ function getKeys(ids) {
 // ==========================================
 
 function shiftChar(char, amount) {
-
   const code = char.charCodeAt(0);
 
-  // Huruf kapital A-Z
   if (code >= 65 && code <= 90) {
-
     return String.fromCharCode(
       65 + ((code - 65 + amount) % 26 + 26) % 26
     );
-
   }
 
-  // Huruf kecil a-z
   if (code >= 97 && code <= 122) {
-
     return String.fromCharCode(
       97 + ((code - 97 + amount) % 26 + 26) % 26
     );
-
   }
 
-  // Angka 0-9
   if (code >= 48 && code <= 57) {
-
     return String.fromCharCode(
       48 + ((code - 48 + amount) % 10 + 10) % 10
     );
-
   }
 
-  // Simbol dan karakter lainnya tetap.
   return char;
-
 }
 
 
@@ -530,26 +598,17 @@ function shiftChar(char, amount) {
 // ==========================================
 
 function transform(text, keys, direction) {
-
   return text.split("\n").map(line => {
-
     let keyIndex = 0;
 
     return [...line].map(char => {
+      const isLetter = /^[A-Za-z]$/.test(char);
+      const isDigit = /^[0-9]$/.test(char);
 
-      const isLetter =
-        /^[A-Za-z]$/.test(char);
-
-      const isDigit =
-        /^[0-9]$/.test(char);
-
-      // Simbol, spasi, tanda baca tidak berubah.
-      // Tidak mengonsumsi posisi kunci.
       if (!isLetter && !isDigit) {
         return char;
       }
 
-      // Jumlah pergeseran dari ketiga kunci.
       const amount = keys.reduce(
         (sum, key) =>
           sum + key[keyIndex % 8],
@@ -558,46 +617,63 @@ function transform(text, keys, direction) {
 
       keyIndex++;
 
-      return shiftChar(
-        char,
-        direction * amount
-      );
-
+      return shiftChar(char, direction * amount);
     }).join("");
 
   }).join("\n");
-
 }
 
 
 // ==========================================
-// 6. DECRYPT MODE OTOMATIS
+// 6. AUTO RESIZE TEXTAREA
+// ==========================================
+
+function autoGrowTextarea(textarea) {
+  if (!textarea) return;
+
+  textarea.style.height = "auto";
+  textarea.style.height = textarea.scrollHeight + "px";
+}
+
+
+function refreshAllTextareas() {
+  document.querySelectorAll("textarea.auto-grow")
+    .forEach(textarea => {
+      autoGrowTextarea(textarea);
+    });
+}
+
+
+document.getElementById("messageInput")
+  .addEventListener("input", event => {
+    autoGrowTextarea(event.target);
+  });
+
+
+// ==========================================
+// 7. DECRYPT MODE OTOMATIS
 // ==========================================
 
 function updateDecryption() {
-
   const entered = decryptKeyIds.map(id =>
     document.getElementById(id).value
   );
 
-  const output =
-    document.getElementById("plainOutput");
-
-  const status =
-    document.getElementById("decryptStatus");
+  const output = document.getElementById("plainOutput");
+  const status = document.getElementById("decryptStatus");
 
   if (entered.every(k => k === "")) {
-
     output.value = "";
+    autoGrowTextarea(output);
 
     status.textContent =
       "Masukkan ketiga kunci untuk membaca pesan.";
 
+    status.className = "status";
     return;
   }
 
   try {
-
     const keys = getKeys(decryptKeyIds);
 
     output.value = transform(
@@ -606,40 +682,35 @@ function updateDecryption() {
       -1
     );
 
+    autoGrowTextarea(output);
+
     status.textContent =
       "Dekripsi diperbarui otomatis.";
 
     status.className = "status good";
 
   } catch (error) {
-
     output.value = "";
+    autoGrowTextarea(output);
 
     status.textContent = error.message;
     status.className = "status error";
-
   }
-
 }
 
 
-// Setiap kali kunci berubah, hasil langsung diperbarui.
 decryptKeyIds.forEach(id => {
-
   document.getElementById(id)
     .addEventListener("input", updateDecryption);
-
 });
 
 
 // ==========================================
-// 7. ENCRYPT MODE
+// 8. ENCRYPT MODE
 // ==========================================
 
 function encryptMessage() {
-
   try {
-
     const keys = getKeys(encryptKeyIds);
 
     const message =
@@ -651,8 +722,11 @@ function encryptMessage() {
       1
     );
 
-    document.getElementById("cipherOutput").value =
-      result;
+    const output =
+      document.getElementById("cipherOutput");
+
+    output.value = result;
+    autoGrowTextarea(output);
 
     setStatus(
       "encryptStatus",
@@ -661,125 +735,136 @@ function encryptMessage() {
     );
 
   } catch (error) {
-
     setStatus(
       "encryptStatus",
       error.message,
       "error"
     );
-
   }
-
 }
+
 
 document.getElementById("encryptBtn")
   .addEventListener("click", encryptMessage);
 
 
 // ==========================================
-// 8. STATUS
+// 9. STATUS
 // ==========================================
 
 function setStatus(id, message, type = "") {
-
   const el = document.getElementById(id);
 
   el.textContent = message;
   el.className = "status " + type;
-
 }
 
 
 // ==========================================
-// 9. SALIN HASIL
+// 10. SISTEM SALIN SEKALI TEKAN
 // ==========================================
 
 async function copyText(fieldId, statusId) {
+  const field = document.getElementById(fieldId);
+  const status = document.getElementById(statusId);
 
-  const field =
-    document.getElementById(fieldId);
+  const text = field.value;
 
-  if (!field.value) {
-
+  if (!text) {
     setStatus(
       statusId,
       "Belum ada hasil untuk disalin.",
       "error"
     );
-
     return;
-
   }
 
   try {
+    // Metode utama: Clipboard API.
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      // Metode cadangan untuk browser yang tidak mendukung
+      // Clipboard API atau halaman lokal non-secure.
+      const temporary = document.createElement("textarea");
 
-    await navigator.clipboard.writeText(
-      field.value
-    );
+      temporary.value = text;
+      temporary.setAttribute("readonly", "");
+      temporary.style.position = "fixed";
+      temporary.style.opacity = "0";
+      temporary.style.pointerEvents = "none";
+      temporary.style.left = "-9999px";
+      temporary.style.top = "0";
+
+      document.body.appendChild(temporary);
+
+      temporary.select();
+      temporary.setSelectionRange(0, temporary.value.length);
+
+      const copied = document.execCommand("copy");
+
+      document.body.removeChild(temporary);
+
+      if (!copied) {
+        throw new Error("Penyalinan gagal.");
+      }
+    }
 
     setStatus(
       statusId,
-      "Berhasil disalin ke clipboard.",
+      "Berhasil disalin ke clipboard!",
       "good"
     );
 
-  } catch {
-
-    field.select();
-
+  } catch (error) {
     setStatus(
       statusId,
-      "Silakan salin teks yang sudah dipilih.",
-      ""
+      "Browser menolak akses clipboard. Coba gunakan localhost atau HTTPS.",
+      "error"
     );
-
   }
-
 }
+
 
 document.getElementById("copyPlain")
   .addEventListener("click", () => {
-
-    copyText(
-      "plainOutput",
-      "decryptStatus"
-    );
-
+    copyText("plainOutput", "decryptStatus");
   });
+
 
 document.getElementById("copyCipher")
   .addEventListener("click", () => {
-
-    copyText(
-      "cipherOutput",
-      "encryptStatus"
-    );
-
+    copyText("cipherOutput", "encryptStatus");
   });
 
 
 // ==========================================
-// 10. BERSIHKAN INPUT ENKRIPSI
+// 11. BERSIHKAN INPUT ENKRIPSI
 // ==========================================
 
 document.getElementById("clearEncrypt")
   .addEventListener("click", () => {
+    const messageInput =
+      document.getElementById("messageInput");
 
-    document.getElementById("messageInput").value = "";
-    document.getElementById("cipherOutput").value = "";
+    const cipherOutput =
+      document.getElementById("cipherOutput");
+
+    messageInput.value = "";
+    cipherOutput.value = "";
+
+    autoGrowTextarea(messageInput);
+    autoGrowTextarea(cipherOutput);
 
     setStatus("encryptStatus", "");
-
   });
 
 
 // ==========================================
-// 11. INISIALISASI
+// 12. INISIALISASI
 // ==========================================
 
-// Tidak ada kunci contoh yang diisikan.
-// Semua kolom kunci dimulai dalam keadaan kosong.
-
+refreshAllTextareas();
 updateDecryption();
 
 </script>
