@@ -254,6 +254,15 @@ footer {
   .panel { padding: 17px; }
   .keys, .grid-two { grid-template-columns: 1fr; }
 }
+
+.fab-portfolio {
+    bottom: 15px;
+}
+
+/* Floating Action Buttons (FAB) */
+    .fab { display: block; width: 70px; height: 70px; line-height: 70px; text-align: center; color: white; font-weight: bold; border-radius: 50%; text-decoration: none; transition: background-color 0.3s ease, transform 0.3s ease, bottom 0.3s ease; /* Tambahkan transisi bottom */ position: fixed; right: 20px; background-color: rgb(7, 4, 196); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); z-index: 1001; overflow: hidden; cursor: pointer; /* Tambahkan cursor pointer */ }
+    .fab img { width: 70%; height: auto; vertical-align: middle; margin-top: -4px; pointer-events: none; /* Agar klik pada img tidak mengganggu klik pada a/div */ }
+    .fab-portfolio { bottom: 20px; }
 </style>
 </head>
 
@@ -409,7 +418,7 @@ footer {
 </footer>
 
 </div>
-
+<a href="https://risbrine404.github.io/risbrine/" class="fab fab-portfolio" title="Lihat Portofolio"><img src="website.png" alt="portofolio"></a>
 <script>
 
 // ==========================================
